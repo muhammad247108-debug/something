@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine?</title>
+    <style>
+        /* CSS: This makes the website look good */
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #ffe6e6; /* Light pink background */
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Prevents scrollbars when button moves */
+        }
+
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 90%;
+            width: 400px;
+            position: relative;
+        }
+
+        h1 {
+            color: #ff4d4d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        p {
+            color: #555;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+
+        .gif-container img {
+            width: 100%;
+            max-width: 250px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d4d;
+            color: white;
+            box-shadow: 0 4px 15px rgba(255, 77, 77, 0.4);
+        }
+
+        #yesBtn:hover {
+            transform: scale(1.1);
+            background-color: #e60000;
+        }
+
+        #noBtn {
+            background-color: #e0e0e0;
+            color: #333;
+            position: relative; /* Important for movement */
+        }
+
+        /* The hidden success message */
+        .success-message {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+        }
+        
+        .success-message h1 {
+            font-size: 3rem;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- The Question Section -->
+        <div id="question-section">
+            <h1>Hey! 👋</h1>
+            <p>I was wondering if you'd like to be my Valentine?</p>
+            
+            <!-- Cute GIF -->
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExM2QyZ2J5b3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B4a3B......&ep=v1_gifs_search&rid=giphy.gif&ct=s" alt="Cute Bear">
+            </div>
+
+            <div class="buttons">
+                <button id="yesBtn">Yes!</button>
+                <button id="noBtn">No</button>
+            </div>
+        </div>
+
+        <!-- The Success Section (Hidden initially) -->
+        <div id="success-section" class="success-message">
+            <h1>Yay! 🎉</h1>
+            <p>You made my day! ❤️</p>
+            <img src="https://media.giphy.com/media/T86i6yDyOYz7J6dPhf/giphy.gif" alt="Happy Bear">
+        </div>
+    </div>
+
+    <script>
+        // JAVASCRIPT: This makes the buttons work
+
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const questionSection = document.getElementById('question-section');
+        const successSection = document.getElementById('success-section');
+
+        // 1. Logic for the "No" button running away
+        noBtn.addEventListener('mouseover', () => {
+            // Get the window size
+            const maxWidth = window.innerWidth - noBtn.offsetWidth;
+            const maxHeight = window.innerHeight - noBtn.offsetHeight;
+
+            // Generate random position
+            const randomX = Math.floor(Math.random() * maxWidth);
+            const randomY = Math.floor(Math.random() * maxHeight);
+
+            // Apply new position
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+        });
+
+        // 2. Logic for the "Yes" button
+        yesBtn.addEventListener('click', () => {
+            // Hide question, show success
+            questionSection.style.display = 'none';
+            successSection.style.display = 'flex';
+            
+            // Optional: Change background color
+            document.body.style.backgroundColor = '#ffcccc';
+        });
+
+    </script>
+</body>
+</html>
